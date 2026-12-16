@@ -339,7 +339,6 @@
 }
 
 .dashboard-heading,
-.dashboard-actions,
 .dashboard-stats,
 .dashboard-recent {
   max-width: 1000px;
@@ -356,54 +355,9 @@
   background: #feecec;
 }
 
-.dashboard-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0 auto 24px;
-}
-
-.dashboard-action {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  padding: 0 18px;
-  border: 1px solid #b91c1c;
-  border-radius: 9px;
-  background: #b91c1c;
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 160ms ease, transform 160ms ease;
-}
-
-.dashboard-action:focus-visible {
-  outline: 3px solid rgba(220, 38, 38, 0.22);
-  outline-offset: 3px;
-}
-
-.dashboard-action:hover {
-  background: #991b1b;
-  transform: translateY(-1px);
-}
-
-.dashboard-action:active {
-  transform: translateY(0);
-}
-
-.dashboard-action.secondary {
-  background: #ffffff;
-  color: #b91c1c;
-}
-
-.dashboard-action.secondary:hover {
-  background: #fff7f7;
-}
-
 .dashboard-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin: 0 auto 24px;
 }
@@ -425,6 +379,10 @@
   width: 4px;
   background: #b91c1c;
   content: "";
+}
+
+.dashboard-stat:nth-child(2)::before {
+  background: #2563eb;
 }
 
 .dashboard-stat:nth-child(3)::before {
@@ -464,24 +422,42 @@
 }
 
 .dashboard-recent .form-heading a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #fff1f1;
   color: #b91c1c;
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
 }
 
 .dashboard-recent .form-heading a:hover {
-  text-decoration: underline;
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.dashboard-recent .form-heading a:focus-visible {
+  outline: 3px solid rgba(220, 38, 38, 0.22);
+  outline-offset: 3px;
 }
 
 .dashboard-recent .appointment-card {
   background: #ffffff;
+  border-left: 3px solid #f1dada;
 }
 
 .dashboard-recent h3 {
   margin: 0 0 6px;
   color: #17324d;
   font-size: 1rem;
+}
+
+.dashboard-recent .appointment-card p {
+  line-height: 1.5;
 }
 
 .dashboard-status {
@@ -505,15 +481,6 @@
 }
 
 @media (max-width: 640px) {
-  .dashboard-actions {
-    flex-direction: column;
-  }
-
-  .dashboard-action {
-    width: 100%;
-    box-sizing: border-box;
-  }
-
   .dashboard-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -532,12 +499,25 @@
     flex-direction: column;
   }
 }
-.header{
+.header {
   background: beige;
-  width: 100vw;
+  width: 100%;
   height: 15vh;
   display: flex;
   align-items: center;
+  padding-right: 48px;
+  box-sizing: border-box;
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.menu-toggle {
+  display: none;
 }
 
 .dashboard-link {
@@ -545,7 +525,7 @@
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
-  margin-left: 24px;
+  transition: color 160ms ease;
 }
 
 .dashboard-link:hover {
@@ -555,13 +535,33 @@
 .logo {
   width: 120px;
   height: 120px;
-  margin: 16px 72px;
+  margin: 16px 18px 16px 72px;
   padding: 14px;
   display: grid;
   place-items: center;
   border-radius: 12px;
   background: beige;
   box-sizing: border-box;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  color: #17324d;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.brand-name span {
+  margin-top: 4px;
+  color: #b91c1c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .logo img {
@@ -573,6 +573,76 @@
 }
 
 @media (max-width: 640px) {
+  .header {
+    position: relative;
+    min-height: 88px;
+    height: auto;
+    padding-right: 16px;
+  }
+
+  .header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 10;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 8px 16px 16px;
+    background: beige;
+    box-shadow: 0 12px 20px rgba(29, 67, 89, 0.12);
+  }
+
+  .header nav.nav-open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-left: auto;
+    border: 1px solid rgba(23, 50, 77, 0.16);
+    border-radius: 9px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: #17324d;
+  }
+
+  .dashboard-link {
+    padding: 12px 8px;
+    font-size: 0.95rem;
+  }
+
+  .logo {
+    width: 72px;
+    height: 72px;
+    margin: 8px 12px 8px 16px;
+    padding: 8px;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
+  }
+
+  .brand-name span {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
   .registration-page {
     padding: 40px 16px;
   }
