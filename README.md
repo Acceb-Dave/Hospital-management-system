@@ -17,4 +17,6 @@
    ```sh
    npm start
    ```
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+5. Open [) in your browser.
+
+![alt text](<Screenshot 2026-12-16 at 15.39.30.png>)

@@ -1,10 +1,9 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 
 const Dashboard = () => {
     const patients = JSON.parse(localStorage.getItem('registeredPatients') || '[]')
     const appointments = JSON.parse(localStorage.getItem('appointments') || '[]')
-    const recentAppointments = appointments.slice(-4).reverse()
+    const recentAppointments = [...appointments].reverse()
     const stats = [
         ['Patients', patients.length],
         ['Appointments', appointments.length],
@@ -31,8 +30,7 @@ const Dashboard = () => {
 
             <section className="appointments-panel dashboard-recent">
                 <div className="form-heading">
-                    <h2>Recent appointments</h2>
-                    <Link to="/appointments">View all</Link>
+                    <h2>All appointments</h2>
                 </div>
                 {recentAppointments.length ? (
                     <div className="appointment-list">

@@ -18,14 +18,10 @@ const Appointments = () => {
         setAppointments(updatedAppointments)
     }
 
-    const visibleAppointments = appointments
-        .map((appointment, index) => ({ ...appointment, storageIndex: index }))
-        .filter((appointment) => {
-        const matchesStatus = statusFilter === 'All' || appointment.status === statusFilter
-        const matchesSearch = String(appointment.patient || '').toLowerCase().includes(query)
-
-        return matchesStatus && matchesSearch
-        })
+    const visibleAppointments = appointments.filter((appointment) =>
+        (statusFilter === 'All' || appointment.status === statusFilter) &&
+        String(appointment.patient || '').toLowerCase().includes(query)
+    )
 
     return (
         <main className="registration-page appointments-page">
@@ -59,9 +55,7 @@ const Appointments = () => {
                     </div>
                 </div>
 
-                <p className="appointment-count">
-                    {visibleAppointments.length} {visibleAppointments.length === 1 ? 'appointment' : 'appointments'}
-                </p>
+                <p className="appointment-count">{visibleAppointments.length} appointments</p>
 
                 {visibleAppointments.length > 0 ? (
                     <div className="appointment-list">
@@ -75,10 +69,10 @@ const Appointments = () => {
                                     </p>
                                 </div>
                                 <select
-                                    className={`appointment-status-control ${appointment.status.toLowerCase()}`}
+                                    className={`appointment-status-control ${(appointment.status || 'Pending').toLowerCase()}`}
                                     aria-label={`Update status for ${appointment.patient}`}
-                                    value={appointment.status}
-                                    onChange={(event) => updateStatus(appointment.storageIndex, event.target.value)}
+                                    value={appointment.status || 'Pending'}
+                                    onChange={(event) => updateStatus(appointments.indexOf(appointment), event.target.value)}
                                 >
                                     {statuses.slice(1).map((status) => (
                                         <option key={status} value={status}>{status}</option>
